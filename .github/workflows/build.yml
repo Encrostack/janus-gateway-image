@@ -2,7 +2,7 @@ name: build-janus-image
 
 on:
   schedule:
-    # Samstag 03:17 UTC, vor dem Auto-Update der Hosts (Sa/So 16:00 bzw. 16:30 Uhr)
+    # Saturday 03:17 UTC, before the weekend auto-update on the hosts
     - cron: '17 3 * * 6'
   workflow_dispatch:
   push:
@@ -12,7 +12,7 @@ on:
       - .github/workflows/build.yml
 
 env:
-  # Neues Janus-Release: hier den Tag ändern (Tags: github.com/meetecho/janus-gateway/tags)
+  # New Janus release: change the tag here (tags: github.com/meetecho/janus-gateway/tags)
   JANUS_VERSION: v1.4.5
 
 permissions:
@@ -23,10 +23,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Quellcode holen
+      - name: Fetch source (actions/checkout cannot handle SHA-256 repositories)
         run: git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY}" .
 
-      - name: Namen berechnen
+      - name: Compute names
         run: |
           echo "VERSION=${JANUS_VERSION#v}" >> "$GITHUB_ENV"
           echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/janus-gateway" >> "$GITHUB_ENV"
