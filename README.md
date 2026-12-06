@@ -4,6 +4,8 @@ Container image for the [Janus WebRTC Server](https://github.com/meetecho/janus-
 
 Image: `ghcr.io/encrostack/janus-gateway`
 
+> **Unofficial community image.** This project is not affiliated with, endorsed by or supported by Meetecho. Janus is developed by Meetecho at [meetecho/janus-gateway](https://github.com/meetecho/janus-gateway). Report problems with Janus itself there, problems with this image here.
+
 ## What is in the image
 
 - Janus built from the upstream tag set in `.github/workflows/build.yml` (`JANUS_VERSION`), installed to `/usr/local`
