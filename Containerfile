@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Encrostack
+# Licensed under the GNU General Public License v3.0, see LICENSE.
+# This file only builds Janus (Meetecho) unmodified from the upstream tag; the copyright
+# notices of the Janus authors stay untouched in the upstream source.
+
 FROM docker.io/library/debian:trixie-slim
 ARG JANUS_VERSION=v1.4.5
 ARG CA_FILE=/etc/ssl/certs/ca-certificates.crt
@@ -16,6 +21,9 @@ RUN GIT_SSL_CAINFO="$CA_FILE" git clone --depth 1 --branch "$JANUS_VERSION" \
  && ./configure --prefix=/usr/local \
       --disable-rabbitmq --disable-mqtt --disable-nanomsg --disable-unix-sockets \
  && make -j"$(nproc)" && make install && make configs \
+ && mkdir -p /usr/share/doc/janus-gateway \
+ && cp COPYING README.md /usr/share/doc/janus-gateway/ \
+ && printf 'Janus WebRTC Server, built unmodified from https://github.com/meetecho/janus-gateway\nTag: %s\nCommit: %s\nLicense: see COPYING\n' "$JANUS_VERSION" "$(git rev-parse HEAD)" > /usr/share/doc/janus-gateway/SOURCE \
  && cd / && rm -rf /src
 
 RUN useradd --system --no-create-home --shell /usr/sbin/nologin janus

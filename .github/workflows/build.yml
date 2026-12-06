@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Encrostack
+# Licensed under the GNU General Public License v3.0, see LICENSE.
+
 name: build-janus-image
 
 on:

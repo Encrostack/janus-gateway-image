@@ -59,4 +59,4 @@ podman build -t localhost/janus-gateway:1.4.5 \
 
 ## License
 
-Janus is licensed under GPL-3.0. The source of the built version is the upstream tag named in `JANUS_VERSION` at `github.com/meetecho/janus-gateway`. This repository contains only the `Containerfile` and the workflow and is licensed under GPL-3.0 as well (see `LICENSE`).
+Janus is licensed under GPL-3.0. The source of the built version is the upstream tag named in `JANUS_VERSION` at `github.com/meetecho/janus-gateway`. This repository contains only the `Containerfile` and the workflow and is licensed under GPL-3.0 as well (see `LICENSE`). Janus is built unmodified from the upstream tag. The image contains the Janus license text and a note on the exact upstream tag and commit in `/usr/share/doc/janus-gateway/` (`COPYING`, `README.md`, `SOURCE`).
